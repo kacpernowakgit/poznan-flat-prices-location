@@ -11,3 +11,7 @@ Before doing any analysis I went through the raw data (RCN, Poznań, layer `tran
 - Around 4,100 flats have no price.
 - Price per m² goes from practically zero to over 2.1 million PLN, so there are clearly records that aren't normal market sales. These need to be filtered out.
 - Some dates are impossible, e.g. year 100 or 9200 (probably typos like swapped digits). I limited the analysis to 2023–2026, which leaves about 35,500 flats and keeps prices comparable.
+
+## Data cleaning
+
+Even after limiting the data to 2023–2026, prices per m² still contained impossible values. Some prices were missing, around 3% were suspiciously low (just a few PLN per m²), and the highest one was over 2 million PLN per m². I decided to keep only flats between the 5th and 99.5th percentile, which means roughly 4,250 to 20,700 PLN per m². The lower cut is stricter because the low end had a lot of symbolic prices, while at the top only a few records were clearly wrong. After checking the remaining data, prices look realistic. This leaves almost 33,000 flats for the analysis.
