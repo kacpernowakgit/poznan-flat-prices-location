@@ -15,3 +15,14 @@ Before doing any analysis I went through the raw data (RCN, Poznań, layer `tran
 ## Data cleaning
 
 Even after limiting the data to 2023–2026, prices per m² still contained impossible values. Some prices were missing, around 3% were suspiciously low (just a few PLN per m²), and the highest one was over 2 million PLN per m². I decided to keep only flats between the 5th and 99.5th percentile, which means roughly 4,250 to 20,700 PLN per m². The lower cut is stricter because the low end had a lot of symbolic prices, while at the top only a few records were clearly wrong. After checking the remaining data, prices look realistic. This leaves almost 33,000 flats for the analysis.
+
+## Results
+
+I measured the distance from each flat to the Old Market Square, which I treat as the city centre. A scatter plot of all ~33,000 flats was too noisy to read, so I grouped flats by full kilometres of distance and calculated the median price per m² in each group. I used the median instead of the mean because it isn't pulled up or down by single unusual transactions.
+
+![Median price per m² by distance from Old Market Square](figures/median_price_by_distance.png)
+
+- Flats within about 1 km of the Old Market Square have a median price of around 12,000 PLN per m².
+- At around 10 km the median drops to roughly 7,600 PLN per m², which is about 36% less.
+- The decline is not even. Between 3 and 7 km prices stay at a similar level (around 10,000 PLN per m²), with a small bump at about 6 km. My guess is that this area has many new developments, which are usually more expensive, but I can't confirm it because the market type is missing for most records.
+- Beyond 10 km there are very few transactions (in one group just a single flat), so the line jumps up and down and these values shouldn't be trusted much.
