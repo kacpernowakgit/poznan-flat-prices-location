@@ -26,3 +26,11 @@ I measured the distance from each flat to the Old Market Square, which I treat a
 - At around 10 km the median drops to roughly 7,600 PLN per m², which is about 36% less.
 - The decline is not even. Between 3 and 7 km prices stay at a similar level (around 10,000 PLN per m²), with a small bump at about 6 km. My guess is that this area has many new developments, which are usually more expensive, but I can't confirm it because the market type is missing for most records.
 - Beyond 10 km there are very few transactions (in one group just a single flat), so the line jumps up and down and these values shouldn't be trusted much.
+
+### Price map
+
+![Median price per m² of flats in Poznań](figures/median_price_map.png)
+
+To see where in the city flats are more expensive, I divided the map into hexagons and coloured each one by the median price per m² of the flats inside it. I only show hexagons with at least 10 flats, so a single unusual sale can't make an area look expensive or cheap. As on the chart above, I used the median instead of the mean.
+
+The map confirms the main pattern: the most expensive area is around the Old Market Square, and prices generally get lower towards the edges of the city. There are exceptions, though. One of the most expensive hexagons lies about 5–6 km east of the centre, far from the Old Market Square. Since it contains at least 10 transactions, it's not a single outlier. My guess is that it's a newer, higher-end housing development, but I haven't checked it yet.
