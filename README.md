@@ -34,3 +34,18 @@ I measured the distance from each flat to the Old Market Square, which I treat a
 To see where in the city flats are more expensive, I divided the map into hexagons and coloured each one by the median price per m² of the flats inside it. I only show hexagons with at least 10 flats, so a single unusual sale can't make an area look expensive or cheap. As on the chart above, I used the median instead of the mean.
 
 The map confirms the main pattern: the most expensive area is around the Old Market Square, and prices generally get lower towards the edges of the city. There are exceptions, though. One of the most expensive hexagons lies about 5–6 km east of the centre, far from the Old Market Square. Since it contains at least 10 transactions, it's not a single outlier. My guess is that it's a newer, higher-end housing development, but I haven't checked it yet.
+
+
+### Regression models
+
+To put a number on the effect of location, I built three linear regression models (OLS) for price per m², adding one variable at a time:
+
+| Model | Variables | R² | Effect of 1 km from the Old Market Square |
+|---|---|---|---|
+| 1 | distance | 0.063 | −385 PLN per m² |
+| 2 | distance + floor area | 0.075 | −356 PLN per m² |
+| 3 | distance + floor area + year of sale | 0.192 | −354 PLN per m² |
+
+In the final model, each kilometre from the Old Market Square lowers the price by about 350 PLN per m². This number barely changed when I added the year of sale, so it looks like a stable estimate. Bigger flats are slightly cheaper per m² (about 14 PLN less for each extra m²), and prices grew every year: compared with 2023, the same kind of flat cost about 1,100 PLN per m² more in 2024, 2,000 more in 2025 and 2,600 more in 2026, so the growth was slowing down.
+
+What surprised me most is how little distance explains on its own: only about 6% of the differences in prices. The year of sale added more explanatory power than distance and floor area together. Location clearly matters, but for someone looking for a flat, moving further from the centre is not a reliable way to save money. Things like the age and standard of the building, which aren't in this dataset, probably matter more.
