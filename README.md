@@ -49,3 +49,15 @@ To put a number on the effect of location, I built three linear regression model
 In the final model, each kilometre from the Old Market Square lowers the price by about 350 PLN per m². This number barely changed when I added the year of sale, so it looks like a stable estimate. Bigger flats are slightly cheaper per m² (about 14 PLN less for each extra m²), and prices grew every year: compared with 2023, the same kind of flat cost about 1,100 PLN per m² more in 2024, 2,000 more in 2025 and 2,600 more in 2026, so the growth was slowing down.
 
 What surprised me most is how little distance explains on its own: only about 6% of the differences in prices. The year of sale added more explanatory power than distance and floor area together. Location clearly matters, but for someone looking for a flat, moving further from the centre is not a reliable way to save money. Things like the age and standard of the building, which aren't in this dataset, probably matter more.
+
+
+### Case study: an expensive spot in Kobylepole
+
+On the price map, one of the most expensive hexagons was about 6 km east of the Old Market Square, in Kobylepole in the eastern part of Poznań. I filtered the flats in this area to check whether it was a real pattern or a data error.
+
+- It contains 14 sales with a median price of about 16,700 PLN per m², similar to the most expensive parts of the centre.
+- All 14 sales come from just three points, about 100–150 m apart. In this dataset, a location is the building, not the individual flat, so this is really one small group of buildings.
+- Most sellers were private individuals and the market type, where filled in, was secondary, so these are resales of existing flats rather than a developer selling new ones. Prices stayed high across 2023–2026.
+- One flat sold for only about 5,500 PLN per m². It turned out to be a sale of a 1/2 share, so the price covered half the flat while the area was the full flat.
+
+This last finding matters for the whole project: the data includes sales of partial shares, which make the price per m² look too low. I plan to remove them in the cleaning step and check whether the results change.
