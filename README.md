@@ -1,5 +1,5 @@
 # poznan-flat-prices-location
-Analysis of how location affects apartment prices per m2 in Poznań, based on transaction data from the Polish Real Estate Price Register
+Analysis of how location affects apartment prices per m² in Poznań, based on transaction data from the Polish Real Estate Price Register
 
 ## Data quality
 
@@ -14,7 +14,9 @@ Before doing any analysis I went through the raw data (RCN, Poznań, layer `tran
 
 ## Data cleaning
 
-Even after limiting the data to 2023–2026, prices per m² still contained impossible values. Some prices were missing, around 3% were suspiciously low (just a few PLN per m²), and the highest one was over 2 million PLN per m². I decided to keep only flats between the 5th and 99.5th percentile, which means roughly 4,250 to 20,700 PLN per m². The lower cut is stricter because the low end had a lot of symbolic prices, while at the top only a few records were clearly wrong. After checking the remaining data, prices look realistic. This leaves almost 33,000 flats for the analysis.
+Even after limiting the data to 2023–2026, prices per m² still contained impossible values. Some prices were missing, around 3% were suspiciously low (just a few PLN per m²), and the highest one was over 2 million PLN per m². I decided to keep only flats between the 5th and 99.5th percentile, which means roughly 4,250 to 20,700 PLN per m². The lower cut is stricter because the low end had a lot of symbolic prices, while at the top only a few records were clearly wrong. After checking the remaining data, prices look realistic.
+
+Some sales were only parts of flats, with shares such as 1/2 or 1/3. In these cases the price covers only that part, but the area is the whole flat, so the price per m² is too low. I removed 229 such sales, plus 14 unclear entries (for example "-/-" or "11"). This leaves 32,679 flats for the analysis.
 
 ## Results
 
@@ -33,8 +35,7 @@ I measured the distance from each flat to the Old Market Square, which I treat a
 
 To see where in the city flats are more expensive, I divided the map into hexagons and coloured each one by the median price per m² of the flats inside it. I only show hexagons with at least 10 flats, so a single unusual sale can't make an area look expensive or cheap. As on the chart above, I used the median instead of the mean.
 
-The map confirms the main pattern: the most expensive area is around the Old Market Square, and prices generally get lower towards the edges of the city. There are exceptions, though. One of the most expensive hexagons lies about 5–6 km east of the centre, far from the Old Market Square. Since it contains at least 10 transactions, it's not a single outlier. My guess is that it's a newer, higher-end housing development, but I haven't checked it yet.
-
+The map confirms the main pattern: the most expensive area is around the Old Market Square, and prices generally get lower towards the edges of the city. There are exceptions, though. One of the most expensive hexagons lies about 5–6 km east of the centre, far from the Old Market Square. Since it contains at least 10 transactions, it's not a single outlier. I checked this spot, and the results are in the case study below.
 
 ### Regression models
 
@@ -42,13 +43,13 @@ To put a number on the effect of location, I built three linear regression model
 
 | Model | Variables | R² | Effect of 1 km from the Old Market Square |
 |---|---|---|---|
-| 1 | distance | 0.063 | −385 PLN per m² |
-| 2 | distance + floor area | 0.075 | −356 PLN per m² |
-| 3 | distance + floor area + year of sale | 0.192 | −354 PLN per m² |
+| 1 | distance | 0.065 | −388 PLN per m² |
+| 2 | distance + floor area | 0.077 | −359 PLN per m² |
+| 3 | distance + floor area + year of sale | 0.200 | −357 PLN per m² |
 
 In the final model, each kilometre from the Old Market Square lowers the price by about 350 PLN per m². This number barely changed when I added the year of sale, so it looks like a stable estimate. Bigger flats are slightly cheaper per m² (about 14 PLN less for each extra m²), and prices grew every year: compared with 2023, the same kind of flat cost about 1,100 PLN per m² more in 2024, 2,000 more in 2025 and 2,600 more in 2026, so the growth was slowing down.
 
-What surprised me most is how little distance explains on its own: only about 6% of the differences in prices. The year of sale added more explanatory power than distance and floor area together. Location clearly matters, but for someone looking for a flat, moving further from the centre is not a reliable way to save money. Things like the age and standard of the building, which aren't in this dataset, probably matter more.
+What surprised me most is how little distance explains on its own: only about 6-7% of the differences in prices. The year of sale added more explanatory power than distance and floor area together. Location clearly matters, but for someone looking for a flat, moving further from the centre is not a reliable way to save money. Things like the age and standard of the building, which aren't in this dataset, probably matter more.
 
 
 ### Case study: an expensive spot in Kobylepole
@@ -60,4 +61,4 @@ On the price map, one of the most expensive hexagons was about 6 km east of the 
 - Most sellers were private individuals and the market type, where filled in, was secondary, so these are resales of existing flats rather than a developer selling new ones. Prices stayed high across 2023–2026.
 - One flat sold for only about 5,500 PLN per m². It turned out to be a sale of a 1/2 share, so the price covered half the flat while the area was the full flat.
 
-This last finding matters for the whole project: the data includes sales of partial shares, which make the price per m² look too low. I plan to remove them in the cleaning step and check whether the results change.
+This last finding matters for the whole project: the data includes sales of partial shares, which make the price per m² look too low. I removed them, and the effect of distance changed only slightly, from −354 to −357 PLN per m² per km.
